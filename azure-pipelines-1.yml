@@ -1,0 +1,39 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+resources:
+  pipelines:
+  - pipeline: goin-build   # Internal name of the source pipeline, used elsewhere within app-ci YAML 
+                            # e.g. to reference published artifacts
+    source: GoIn_Frontend_CI # Azure Pipelines name of the source pipeline referenced
+    trigger: true # Run app-ci pipeline when any run of security-lib-ci completes
+
+pool:
+  vmImage: windows-latest
+
+# Set variables
+variables:
+  directory: #
+  stage: development
+  serviceConnection: GoInAzureDevSubscription
+  appServiceName: goin-app-front-dev
+
+steps:
+
+  - task: DownloadBuildArtifacts@1
+    inputs:
+      buildType: 'specific'
+      project: 'aea39ffc-fc4f-49df-87da-49af03d12b18'
+      pipeline: 'GoIn_Frontend_CI'
+      buildVersionToDownload: 'latest'
+      downloadType: 'single'
+      downloadPath: '$(System.ArtifactsDirectory)'
+  - task: AzureWebApp@1
+    displayName: 'Deploy to App Service'
+    inputs:
+      azureSubscription: '$(serviceConnection)'
+      appName: '$(appServiceName)'
+      appType: 'webApp'
+      package: '$(System.ArtifactsDirectory)/*.zip'

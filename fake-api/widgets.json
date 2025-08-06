@@ -1,0 +1,119 @@
+{
+    "widgets": [
+        {
+            "title": "Total de ventas por categorías",
+            "description": "muestra las ventas totales por categorías",
+            "url": "http://localhost:3000/api/sales-category",
+            "type": "widget-pie",
+            "role":"Administrator",
+            "data": [
+                {
+                    "name": "comida china",
+                    "value": 15
+                },
+                {
+                    "name": "desayunos",
+                    "value": 25
+                },
+                {
+                    "name": "Almuerzos",
+                    "value": 55
+                }
+            ]
+        },
+        {
+            "title": "Empleados Disponibles en el día",
+            "description": "empleados disponibles",
+            "type": "widget-card",
+            "role": "Administrator",
+            "data": {
+                "name": "Empleados disponibles",
+                "value": 12
+            }
+        },
+        {
+            "title": "Producto más vendido",
+            "description": "muestra las ventas del día",
+            "type": "widget-card",
+            "role": "Administrator",
+            "data": {
+                "name": "almuerzos",
+                "value": 77
+            }
+        },
+        {
+            "title": "Reporte de ventas del usuario",
+            "description": "reporte de ventas usuario",
+            "type": "widget-list",
+            "role": "Waiter",
+            "data": [
+                {
+                    "name": "desayunos",
+                    "value": 77
+                },
+                {
+                    "name": "almuerzos",
+                    "value": 47
+                },
+                {
+                    "name": "plato especial",
+                    "value": 15
+                },
+                {
+                    "name": "plato especial",
+                    "value": 15
+                }
+            ]
+        },
+        {
+            "title": "Manejo de turnos",
+            "description": "Maneja los turnos",
+            "type": "widget-card",
+            "role": "Waiter",
+            "data": {
+                "name": "Tu turno empieza",
+                "value": "18/11/2021 10:00h"
+            }
+        },
+        {
+            "title": "Ventas del día",
+            "description": "ventas de este día",
+            "type": "widget-card",
+            "role": "cashier",
+            "data": {
+                "name": "Ventas completadas",
+                "value": 77
+            }
+        },
+        {
+            "title": "Compras",
+            "description": "compras",
+            "type": "widget-card",
+            "role": "cashier",
+            "data": {
+                "name": "Compras Realizadas",
+                "value": 77
+            }
+        },
+        {
+            "title": "Apertura de caja",
+            "description": "puedes dar apertura a la caja",
+            "type": "widget-card",
+            "role": "cashier",
+            "data": {
+                "name": "Valor inicial",
+                "value": 77
+            }
+        },
+        {
+            "title": "Cierre de caja",
+            "description": "cerrar caja al fin de las actividades",
+            "type": "widget-card",
+            "role": "cashier",
+            "data": {
+                "name": "Cerrar caja",
+                "value": 77
+            }
+        }
+    ]
+}
